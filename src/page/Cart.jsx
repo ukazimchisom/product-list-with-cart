@@ -2,18 +2,17 @@ import React from "react";
 import ConfirmButton from "../components/ConfirmButton";
 import RemoveItemButton from "../components/RemoveItemButton";
 
-function Cart({ cartItems = [], cartCount = 0, removeFromCart }) {
-  const subtotal = cartItems.reduce(
-    (total, item) => total + item.price * (item.quantity || 0),
-    0,
-  );
-
-  const hasItems = cartItems.length > 0;
-
+function Cart({
+  cartItems = [],
+  cartCount = 0,
+  removeFromCart,
+  subtotal,
+  hasItems,
+  handleModel,
+}) {
   return (
     <div className="inline h-[50%] min-h-[200px] min-w-[250px] rounded-md bg-white">
       <h2 className="m-4 font-bold text-red-700">Your cart ({cartCount})</h2>
-
       {/* Empty state */}
       {!hasItems && (
         <div className="flex flex-col items-center gap-6 py-8">
@@ -25,7 +24,6 @@ function Cart({ cartItems = [], cartCount = 0, removeFromCart }) {
           <p className="text-sm text-gray-500">Your cart is empty</p>
         </div>
       )}
-
       {/* Items */}
       {hasItems &&
         cartItems.map((item) => (
@@ -72,8 +70,9 @@ function Cart({ cartItems = [], cartCount = 0, removeFromCart }) {
               delivery
             </p>
           </div>
-
-          <ConfirmButton>Confirm Order</ConfirmButton>
+          <div onClick={() => handleModel()}>
+            <ConfirmButton>Confirm Order</ConfirmButton>
+          </div>
         </div>
       )}
     </div>

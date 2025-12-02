@@ -2,9 +2,11 @@ import { useState } from "react";
 import data from "../data.json";
 import Cart from "./Cart";
 import { useMemo } from "react";
+import Modal from "../components/Modal";
 
 function Home() {
   const [cartItems, setCartItems] = useState([]);
+  const [isOpen, setIsOpen] = useState(false);
 
   const cartCount = useMemo(
     () => cartItems.reduce((sum, i) => sum + (i.quantity || 0), 0),
@@ -51,6 +53,22 @@ function Home() {
   const removeFromCart = (productId) => {
     setCartItems((prev) => prev.filter((item) => item.id !== productId));
   };
+
+  const subtotal = cartItems.reduce(
+    (total, item) => total + item.price * (item.quantity || 0),
+    0,
+  );
+
+  const handleModel = () => {
+    setIsOpen(true);
+  };
+
+  const handleOrder = () => {
+    setIsOpen(false);
+    setCartItems([]);
+  };
+
+  const hasItems = cartItems.length > 0;
 
   return (
     <div className="flex flex-col gap-1 px-10 py-7">
@@ -135,8 +153,18 @@ function Home() {
           cartItems={cartItems}
           cartCount={cartCount}
           removeFromCart={removeFromCart}
+          subtotal={subtotal}
+          hasItems={hasItems}
+          handleModel={handleModel}
         />
       </div>
+      <Modal
+        cartItems={cartItems}
+        subtotal={subtotal}
+        hasItems={hasItems}
+        isOpen={isOpen}
+        handleOrder={handleOrder}
+      />
     </div>
   );
 }
