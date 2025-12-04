@@ -11,9 +11,9 @@ function Cart({
   handleModel,
 }) {
   return (
-    <div className="inline h-[50%] min-h-[200px] min-w-[250px] rounded-md bg-white">
+    <div className="inline h-[50%] min-h-[200px] min-w-[350px] rounded-md bg-white sm:min-w-[250px]">
       <h2 className="m-4 font-bold text-red-700">Your cart ({cartCount})</h2>
-      {/* Empty state */}
+      {/*********************  Empty state ************************************/}
       {!hasItems && (
         <div className="flex flex-col items-center gap-6 py-8">
           <img
@@ -24,7 +24,7 @@ function Cart({
           <p className="text-sm text-gray-500">Your cart is empty</p>
         </div>
       )}
-      {/* Items */}
+      {/********************************  Items ******************************************/}
       {hasItems &&
         cartItems.map((item) => (
           <div key={item.id} className="px-3">
@@ -52,7 +52,7 @@ function Cart({
           </div>
         ))}
 
-      {/* Order summary / Confirm */}
+      {/*****************************  Order summary / Confirm *******************************/}
       {hasItems && (
         <div className="mt-3 flex flex-col justify-center px-3 pb-4">
           <div className="m-3 flex justify-between">

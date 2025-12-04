@@ -74,7 +74,7 @@ function Home() {
     <div className="flex flex-col gap-1 px-10 py-7">
       {/*******************  Product Section ************************/}
       <h1 className="text-2xl font-bold">Desserts</h1>
-      <div className="flex flex-row gap-5">
+      <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:items-start sm:justify-normal">
         <div className="mt-7 grid gap-3 sm:w-[60%] sm:grid-cols-3">
           {data.map((product) => {
             // derive per-product state from cartItems
