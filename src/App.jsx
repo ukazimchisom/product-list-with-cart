@@ -1,9 +1,9 @@
-import Home from "./page/Home";
+import Product from "./page/Product";
 
 function App() {
   return (
     <div className="bg-rose-50">
-      <Home />
+      <Product />
     </div>
   );
 }

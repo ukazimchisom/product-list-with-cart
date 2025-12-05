@@ -1,5 +1,3 @@
-import Cart from "../page/Cart";
-import CartContent from "./CartContent";
 import ConfirmButton from "./ConfirmButton";
 
 function Modal({ cartItems = [], subtotal, hasItems, isOpen, handleOrder }) {
